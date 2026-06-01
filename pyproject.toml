@@ -64,7 +64,8 @@ dependencies = [
     "holidays>=0.45, <1",
     "humanize",
     "isodate",
-    "jsonpath-ng>=1.6.1, <2",
+    # jsonpath-ng>=1.8 changed JSONPath str() formatting (wraps fields in parens), breaking masked-field paths
+    "jsonpath-ng>=1.6.1, <1.8",
     "Mako>=1.2.2",
     "markdown>=3.10.2",
     # marshmallow>=4 has issues: https://github.com/apache/superset/issues/33162
@@ -72,11 +73,13 @@ dependencies = [
     "marshmallow-union>=0.1",
     "msgpack>=1.0.0, <1.2",
     "nh3>=0.3.5, <0.4",
-    "numpy>1.23.5, <2.3",
+    # numpy>=2 removed np.product/np.NaN which are still used in the codebase
+    "numpy>1.23.5, <2",
     "packaging",
     # --------------------------
     # pandas and related (wanting pandas[performance] without numba as it's 100+MB and not needed)
-    "pandas[excel]>=2.1.4, <2.4",
+    # pandas>=2.2 tightened DataFrame.to_sql dtype handling on the legacy sqlite path
+    "pandas[excel]>=2.1.4, <2.2",
     "bottleneck", # recommended performance dependency for pandas, see https://pandas.pydata.org/docs/getting_started/install.html#performance-dependencies-recommended
     # --------------------------
     "parsedatetime",
